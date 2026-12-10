@@ -1,0 +1,96 @@
+:root { --orange: #f36b2b; --orange-dark: #df521b; --ink: #202b38; --muted: #77808b; --surface: #fff; --line: #e1ebe3; --soft-orange: #fff0e5; --grad: linear-gradient(145deg, #ff914f, var(--orange)); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(circle at 8% 12%, rgba(167,214,180,.35), transparent 28rem), #eef4ef; font-family: "Inter", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.navbar { position: sticky; top: 0; z-index: 1000; padding: 0; background: rgba(255,255,255,.92); border-bottom: 1px solid rgba(205,222,209,.8); box-shadow: 0 5px 22px rgba(30,60,40,.05); backdrop-filter: blur(14px); }
+.nav-container { width: min(1160px, calc(100% - 48px)); min-height: 76px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.nav-brand, .nav-actions { display: flex; align-items: center; }
+.nav-brand { gap: 12px; }
+.nav-actions { gap: 10px; }
+.logo { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 15px; background: var(--grad); box-shadow: 0 7px 16px rgba(243,107,43,.25); font-size: 22px; }
+.brand-info h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.55px; }
+.brand-info p { margin: 3px 0 0; color: #89919b; font-size: 11px; font-weight: 500; }
+.nav-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 12px; color: #68717c; background: transparent; font-size: 16px; cursor: pointer; transition: .2s ease; }
+.nav-btn:hover { color: var(--orange-dark); background: var(--soft-orange); transform: translateY(-1px); }
+.profile { width: 39px; height: 39px; margin-left: 5px; overflow: hidden; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #d5e3d8; cursor: pointer; }
+.profile img { width: 100%; height: 100%; object-fit: cover; }
+body > .container { width: min(1160px, calc(100% - 48px)); max-width: none; margin: 42px auto 58px; padding: 0; }
+.recipe-card { margin: 0; overflow: hidden; border: 1px solid rgba(205,222,209,.8); border-radius: 26px; background: var(--surface); box-shadow: 0 22px 55px rgba(30,60,40,.10); }
+.image-side { position: relative; height: 500px; overflow: hidden; background: #d5e3d8; }
+.food-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.recipe-card:hover .food-image { transform: scale(1.035); }
+.image-side::after { content: ""; position: absolute; inset: 38% 0 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(20,18,15,.54)); }
+.rating { position: absolute; z-index: 2; top: 22px; left: 22px; display: flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.10); font-size: 13px; }
+.rating span { font-weight: 700; color: #333; }
+.rating small { color: #888; font-size: 10px; }
+.stars { display: flex; gap: 3px; color: #ffb800; font-size: 14px; }
+.stats { position: absolute; z-index: 2; right: 22px; bottom: 22px; left: 22px; padding: 18px 10px; border: 1px solid rgba(255,255,255,.65); border-radius: 19px; background: rgba(255,255,255,.95); box-shadow: 0 12px 28px rgba(0,0,0,.13); text-align: center; backdrop-filter: blur(10px); }
+.stats .row { align-items: center; margin: 0; }
+.stats .row > div { padding: 0 4px; }
+.stats i { display: block; margin-bottom: 7px; color: var(--orange); font-size: 19px; }
+.stats small { display: block; margin-bottom: 4px; color: #89919a; font-size: 10px; font-weight: 600; }
+.stats strong { display: block; font-size: 13px; font-weight: 800; }
+.food-info { display: flex; flex-direction: column; min-width: 0; padding: 36px 38px 32px; }
+.food-info > .d-flex { align-items: center; gap: 14px; }
+.badge { display: inline-flex; padding: 6px 11px; border-radius: 30px; font-size: 10px; font-weight: 700; }
+.badge-easy { color: #198451; background: #e4f8ed; }
+.badge-type { color: #3566a8; background: #e9f1ff; }
+.recipe-actions { display: flex; align-items: center; gap: 12px; }
+.action-btn { width: 38px; height: 38px; border: 1px solid #eee; border-radius: 10px; background: #fff; color: #ff6500; font-size: 17px; cursor: pointer; transition: .3s; }
+.action-btn:hover { background: #fff0e6; border-color: #ff6500; transform: translateY(-2px); }
+.action-btn.saved { background: #ff6500; color: #fff; border-color: #ff6500; }
+.food-title { margin: 22px 0 7px; font-size: clamp(27px, 3vw, 36px); font-weight: 800; letter-spacing: -1.1px; line-height: 1.15; }
+.food-description { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.tabs { display: flex; justify-content: space-between; gap: 8px; margin-top: 28px; border-bottom: 1px solid var(--line); }
+.tab-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 10px 8px 13px; border: 0; color: #818995; background: transparent; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: color .2s ease; }
+.tab-btn::after { content: ""; position: absolute; right: 8px; bottom: -1px; left: 8px; height: 3px; border-radius: 4px 4px 0 0; }
+.tab-btn:hover, .tab-btn.active { color: var(--orange-dark); }
+.tab-btn.active::after { background: var(--orange); }
+.content-box { min-height: 250px; max-height: 285px; margin-top: 18px; padding: 19px 20px; overflow-y: auto; border: 1px solid #dbe8de; border-radius: 17px; background: linear-gradient(135deg, #f6faf6, #ecf4ed); scrollbar-color: #f4b18a transparent; scrollbar-width: thin; }
+.content-box ol { margin: 0; padding: 0; }
+.content-box li { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 13px; color: #4d5661; font-size: 13px; line-height: 1.55; }
+.content-box li:last-child { margin-bottom: 0; }
+.number { display: inline-grid; place-items: center; width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; color: #fff; background: var(--grad); font-size: 10px; font-weight: 800; }
+.food-info hr { width: 100%; margin: 22px 0 17px; border: 0; border-top: 1px solid var(--line); opacity: 1; }
+.try-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 13px 19px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(110deg, #ff821f, #f05243); box-shadow: 0 8px 18px rgba(239,96,47,.22); font-size: 12px; font-weight: 800; cursor: pointer; transition: .2s ease; }
+.try-btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 11px 22px rgba(239,96,47,.30); }
+@media (max-width: 991px) {
+body > .container { width: min(760px, calc(100% - 32px)); margin-top: 28px; }
+.image-side { height: 390px; }
+.food-info { padding: 28px; }
+}
+@media (max-width: 767px) {
+.nav-container { min-height: 68px; width: calc(100% - 30px); gap: 10px; }
+.brand-info h2 { font-size: 15px; }
+.brand-info p { font-size: 9px; }
+.logo { width: 39px; height: 39px; flex-basis: 39px; }
+.nav-actions { gap: 2px; }
+.nav-btn { width: 33px; height: 36px; font-size: 14px; }
+.profile { width: 34px; height: 34px; margin-left: 2px; }
+body > .container { width: calc(100% - 26px); margin: 20px auto 35px; }
+.recipe-card { border-radius: 21px; }
+.image-side { height: 290px; }
+.rating { top: 15px; left: 15px; }
+.stats { right: 14px; bottom: 14px; left: 14px; padding: 13px 5px; }
+.stats small { font-size: 9px; }
+.stats strong { font-size: 11px; }
+.food-info { padding: 23px 19px 22px; }
+.food-title { margin-top: 17px; font-size: 27px; }
+.food-description { font-size: 13px; }
+.tabs { gap: 2px; margin-top: 21px; }
+.tab-btn { flex: 1 1 0; gap: 5px; padding: 10px 3px 12px; font-size: 10px; }
+.tab-btn i { font-size: 12px; }
+.content-box { min-height: 220px; max-height: 260px; padding: 16px 13px; }
+.content-box li { gap: 9px; font-size: 12px; }
+}
+@media (max-width: 380px) {
+.brand-info h2 { font-size: 13px; }
+.brand-info p { font-size: 8px; }
+.nav-actions { gap: 0; }
+.nav-btn { width: 29px; }
+.tabs { flex-wrap: wrap; }
+.tab-btn { flex: 1 1 40%; }
+}
+.logo { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 15px; color: #fff; background: var(--grad); box-shadow: 0 7px 16px rgba(243,107,43,.25); font-size: 22px; }.brand-info h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.55px; }
+.brand-info h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.55px; }
+.brand-info p { margin: 3px 0 0; color: #89919b; font-size: 11px; font-weight: 500; }

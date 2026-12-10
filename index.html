@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link href="css/all.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="nav-brand">
+            <div class="logo"><i class="fa-solid fa-utensils"></i></div>
+            <div class="brand-info">
+                <h2>What's For Dinner</h2>
+                <p>Your daily meal inspiration</p>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <button class="nav-btn" title="Favorites"><i class="fa-regular fa-bookmark"></i></button>
+            <button class="nav-btn" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            <button class="nav-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+            <div class="profile"><img src="img/صورة شخصية.jpg" alt="Profile"></div>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row recipe-card">
+
+        <!-- Image -->
+        <div class="col-md-4 p-0 image-side">
+            <img id="foodImage" src="" class="food-image" alt="Food">
+
+            <div class="rating">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <span>4.8</span>
+                <small>(278 reviews)</small>
+            </div>
+
+            <div class="stats">
+                <div class="row">
+                    <div class="col-4"><i class="fa-regular fa-clock"></i><small>Prep Time</small><strong id="prepTime"></strong></div>
+                    <div class="col-4"><i class="fa-solid fa-fire"></i><small>Cook Time</small><strong id="cookTime"></strong></div>
+                    <div class="col-4"><i class="fa-solid fa-users"></i><small>Servings</small><strong id="servings"></strong></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details -->
+<div class="col-md-8 food-info">
+<div class="d-flex justify-content-between">
+    <div>
+     <span class="badge badge-easy" id="difficulty"></span>
+ <span class="badge badge-type" id="category"></span>
+  </div> <div class="recipe-actions">
+ <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="Save Recipe"></button>
+<button class="action-btn" onclick="shareRecipe()" title="Share Recipe"><i class="fa-solid fa-share-nodes"></i></button>
+</div>
+</div>
+<h2 class="food-title" id="foodName"></h2>
+ <p class="food-description" id="description"></p>
+
+<div class="tabs">
+<button class="tab-btn active" data-tab="ingredients" onclick="showTab('ingredients')"><i class="fa-solid fa-list-check"></i> Ingredients</button>
+<button class="tab-btn" data-tab="instructions" onclick="showTab('instructions')"><i class="fa-solid fa-book-open"></i> Instructions</button>
+<button class="tab-btn" data-tab="nutrition" onclick="showTab('nutrition')"><i class="fa-solid fa-chart-pie"></i> Nutrition</button>
+<button class="tab-btn" data-tab="tips" onclick="showTab('tips')"><i class="fa-regular fa-lightbulb"></i> Chef's Tips</button> </div>
+<div class="content-box" id="recipeContent"></div>
+ <hr>
+<button class="try-btn" onclick="changeRecipe()"><i class="fa-solid fa-rotate"></i> Try Another Recipe</button> </div>
+ </div>
+</div>
+<script src="Js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
